@@ -1,12 +1,16 @@
 ---
 import { GLOBAL } from "../lib/variables";
-import { getNewJoke } from "../lib/utils";
 import Anchor from "./common/Anchor.astro";
 import Section from "./common/Section.astro";
 
 const date = new Date();
 const year = date.getFullYear();
-const joke = await getNewJoke();
+const jokes = [
+  { setup: "Why do programmers prefer dark mode?", punchline: "Because light attracts bugs." },
+  { setup: "How did the developer get out of Vim?", punchline: "According to their uptime, they're still in there." },
+  { setup: "Why did the developer bring a ladder to standup?", punchline: "The issue only happens in production, and no one has access at their level." },
+];
+const joke = jokes[Math.floor(Math.random() * jokes.length)];
 ---
 
 <footer class="mt-16 mb-8">
