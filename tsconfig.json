@@ -10,7 +10,9 @@
   "compilerOptions": {
     "strictNullChecks": true,
     "types": [
-      "@cloudflare/workers-types"
+      "@cloudflare/workers-types",
+      "vite/client",
+      "node"
     ]
   }
 }

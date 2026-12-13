@@ -103,9 +103,26 @@ export type Joke = {
  * Fetches a random programming joke from the Official Joke API.
  * @returns A promise that resolves to a joke object containing setup and punchline
  */
-export const getNewJoke = (): Promise<Joke> =>
-  fetch(
-    'https://official-joke-api.appspot.com/jokes/programming/random',
-  )
-    .then(res => res.json())
-    .then(data => (Array.isArray(data) ? data[0] : data));
+export const getNewJoke = async (): Promise<Joke> => {
+  const fallback = {
+    setup: "Why do programmers prefer dark mode?",
+    punchline: "Because light attracts bugs.",
+  };
+
+  try {
+    const response = await fetch(
+      "https://official-joke-api.appspot.com/jokes/programming/random",
+      { signal: AbortSignal.timeout(3000) },
+    );
+    if (!response.ok) return fallback;
+
+    const data = await response.json();
+    const joke = Array.isArray(data) ? data[0] : data;
+    if (typeof joke?.setup === "string" && typeof joke?.punchline === "string") {
+      return joke;
+    }
+  } catch {
+    // The footer can still render when the API is unavailable.
+  }
+  return fallback;
+};
